@@ -1,9 +1,32 @@
 name: Demo Deploy Workflow
 
 on:
-  push:
-    branches: [master]
   workflow_dispatch:
+    inputs:
+      environment:
+        description: 'select deployment environment'
+        required: true
+        type: choice
+        default: 'staging'
+        options:
+          -  dev
+          -  staging
+          -  prod
+
+      branch:
+        description: 'select branch'
+        required: true
+        type: choice
+        default: 'main'
+        options:
+          -  dev
+          -  main
+          -  master
+
+      version:
+        description:  'select version'
+        required:  true
+        type:  string
 
 jobs:
   build:
