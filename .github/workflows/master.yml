@@ -7,7 +7,6 @@ on:
 
 jobs:
   build:
-    if: github.ref == 'ref/heads/main'
     runs-on: ubuntu-slim
     steps:
       - name: Checkout Code
@@ -21,14 +20,19 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Build
-        run: npm run build
-
+  test:
+    needs: build
+    runs-on: ubuntu-slim
+    steps:
       - name: Test
         run: echo "Test"
 
+  deploy:
+    needs: test
+    runs-on: ubuntu-slim
+    steps:
       - name: Deploy
-        run: echo "deployed Successfully
+        run: echo "deployed Successfully"
 
       - name: Rollback
         if: failure()
