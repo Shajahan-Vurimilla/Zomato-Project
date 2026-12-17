@@ -27,7 +27,7 @@ jobs:
         run: echo "Test"
 
       - name: Deploy
-        run: echo "deployed Successfully"
+        run: echo "deployed Successfully
 
       - name: Rollback
         if: failure()
