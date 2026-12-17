@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-slim
+    runs-on: self-hosted
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -20,17 +20,9 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-  test:
-    needs: build
-    runs-on: ubuntu-slim
-    steps:
       - name: Test
         run: echo "Test"
 
-  deploy:
-    needs: test
-    runs-on: ubuntu-slim
-    steps:
       - name: Deploy
         run: echo "deployed Successfully"
 
